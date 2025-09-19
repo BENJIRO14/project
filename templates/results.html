@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Results - Traffic Sign & Traffic Light Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Traffic Sign & Traffic Light Recognition</h1>
+        <p>Detection Results</p>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="upload-section">
+                <h2>Upload Another Image/Video</h2>
+                <form id="upload-form" action="/detect" method="post" enctype="multipart/form-data">
+                    <div class="file-input">
+                        <input type="file" id="file-input" name="file" accept="image/*,video/*" />
+                    </div>
+                    <button type="submit" class="btn btn-success">Detect Objects</button>
+                </form>
+
+                <h2>Use Webcam</h2>
+                <button id="webcam-btn" class="btn">Start Webcam</button>
+                <button id="stop-webcam-btn" class="btn btn-danger" style="display: none;">Stop Webcam</button>
+                
+                <div id="webcam-container" style="display: none;">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="webcam-canvas" style="display: none;"></canvas>
+                    <div id="fps-counter" class="fps-counter">FPS: 0</div>
+                </div>
+                
+                <a href="/" class="btn">Back to Home</a>
+            </div>
+
+            <div class="result-section">
+                <h2>Detection Results</h2>
+                <div id="result-container">
+                    {% if result_image %}
+                        {% if is_video %}
+                            <video id="result-video" controls>
+                                <source src="{{ video_path }}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        {% else %}
+                            <img id="result-image" class="result-image" src="{{ result_image }}" alt="Detection Result">
+                        {% endif %}
+                        <a href="{{ result_image if not is_video else video_path }}" download="detection-result.{{ 'jpg' if not is_video else 'mp4' }}" class="btn" id="download-btn">Download Result</a>
+                    {% else %}
+                        <p>No results to display</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="detection-panel">
+                <h2>Detected Objects</h2>
+                <div id="detection-list">
+                    {% if detections %}
+                        <p><strong>{{ detections|length }} object(s) detected:</strong></p>
+                        {% for detection in detections %}
+                        <div class="detection-item {{ detection.class|replace('_', '-') }}">
+                            <h4>{{ detection.class|replace('_', ' ')|title }}</h4>
+                            <p>Confidence: <span class="confidence-badge">{{ (detection.confidence * 100)|round(1) }}%</span></p>
+                            <small>Detected at {{ detection.timestamp }}</small>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No objects detected</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

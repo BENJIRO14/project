@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Sign & Traffic Light Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Traffic Sign & Traffic Light Recognition</h1>
+        <p>Upload an image/video or use your webcam to detect traffic signs and signals</p>
+        <nav>
+            <a href="/dataset" class="btn">Dataset Management</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="upload-section">
+                <h2>Upload Image/Video</h2>
+                <form id="upload-form" action="/detect" method="post" enctype="multipart/form-data">
+                    <div class="file-input">
+                        <input type="file" id="file-input" name="file" accept="image/*,video/*">
+                    </div>
+                    <button type="submit" class="btn btn-success">Detect Objects</button>
+                </form>
+
+                <h2>Use Webcam</h2>
+                <button id="webcam-btn" class="btn">Start Webcam</button>
+                <button id="stop-webcam-btn" class="btn btn-danger" style="display: none;">Stop Webcam</button>
+                
+                <div id="webcam-container" style="display: none;">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="webcam-canvas" style="display: none;"></canvas>
+                    <div id="fps-counter" class="fps-counter">FPS: 0</div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h2>Detection Results</h2>
+                <div id="result-container">
+                    <p>Upload an image/video or start the webcam to see detection results</p>
+                </div>
+                <div id="video-container" style="display: none;">
+                    <video id="result-video" controls></video>
+                </div>
+                <button id="download-btn" class="btn" style="display: none;">Download Result</button>
+            </div>
+
+            <div class="detection-panel">
+                <h2>Detected Objects</h2>
+                <div id="detection-list">
+                    <p>No objects detected yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Sign & Traffic Light Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Traffic Sign & Traffic Light Recognition</h1>
+        <p>Upload an image/video or use your webcam to detect traffic signs and signals</p>
+        <nav>
+            <a href="/dataset" class="btn">Dataset Management</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="upload-section">
+                <h2>Upload Image/Video</h2>
+                <form id="upload-form" action="/detect" method="post" enctype="multipart/form-data">
+                    <div class="file-input">
+                        <input type="file" id="file-input" name="file" accept="image/*,video/*">
+                    </div>
+                    <button type="submit" class="btn btn-success">Detect Objects</button>
+                </form>
+
+                <h2>Use Webcam</h2>
+                <button id="webcam-btn" class="btn">Start Webcam</button>
+                <button id="stop-webcam-btn" class="btn btn-danger" style="display: none;">Stop Webcam</button>
+                
+                <div id="webcam-container" style="display: none;">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="webcam-canvas" style="display: none;"></canvas>
+                    <div id="fps-counter" class="fps-counter">FPS: 0</div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h2>Detection Results</h2>
+                <div id="result-container">
+                    <p>Upload an image/video or start the webcam to see detection results</p>
+                </div>
+                <div id="video-container" style="display: none;">
+                    <video id="result-video" controls></video>
+                </div>
+                <button id="download-btn" class="btn" style="display: none;">Download Result</button>
+            </div>
+
+            <div class="detection-panel">
+                <h2>Detected Objects</h2>
+                <div id="detection-list">
+                    <p>No objects detected yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
